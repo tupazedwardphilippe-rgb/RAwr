@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tupaz Toyota Summit | Authorized Elite Dealer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="payment-overlay" class="modal-overlay">
+        <div class="modal-card payment-card">
+            <div class="modal-header">
+                <h2>SECURE CHECKOUT</h2>
+                <p>Select your Online Banking portal to settle reservation.</p>
+            </div>
+            <div class="bank-grid">
+                <div class="bank-item" onclick="processPayment('BDO Unibank')">
+                    <div class="bank-logo bdo">BDO</div>
+                    <span class="bank-name">BDO Online</span>
+                </div>
+                <div class="bank-item" onclick="processPayment('BPI')">
+                    <div class="bank-logo bpi">BPI</div>
+                    <span class="bank-name">BPI Express</span>
+                </div>
+            </div>
+            <button class="btn-cancel" onclick="closePayment()">CANCEL TRANSACTION</button>
+        </div>
+    </div>
+
+    <div id="status-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <div id="status-icon" class="status-icon">✓</div>
+            <h2 id="status-title">SUCCESS</h2>
+            <p id="status-msg">Your request has been processed.</p>
+            <button class="btn-primary" onclick="closeStatus()">CLOSE</button>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="brand-block">
+            <div class="main-logo">TUPAZ <span>TOYOTA</span> SUMMIT</div>
+            <div class="dealer-tag">AUTHORIZED CAR DEALER • VEHICLE SPECIALIST</div>
+        </div>
+        <nav class="desktop-nav">
+            <a href="#hero">Fleet</a>
+            <a href="#specs">Technical</a>
+            <a href="#reviews">Feedback</a>
+            <button class="btn-outline" onclick="triggerStatus('Concierge Alert', 'Connecting you to a specialist...')">LIVE CHAT</button>
+        </nav>
+    </header>
+
+    <main class="content-body">
+        
+        <section id="hero" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <div class="status-badge">● IN STOCK & READY FOR RELEASE</div>
+                    <h1 class="vehicle-name">HILUX CONQUEST</h1>
+                    <div class="pricing">
+                        <span class="main-price">₱ 2,308,000</span>
+                        <span class="monthly">Est. ₱ 41,954 / mo</span>
+                    </div>
+                    <p class="description">
+                        The 2.8L 4x4 MT variant. Engineered for the untamed landscapes of the Philippines. 
+                        Unrivaled durability meets executive comfort.
+                    </p>
+
+                    <div class="action-group">
+                        <button class="btn-buy" onclick="openPayment()">BUY NOW</button>
+                        <button class="btn-cart" onclick="triggerStatus('Added to Fleet', 'The Hilux Conquest is now in your cart.')">ADD TO CART</button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="r.jpg" alt="Toyota Hilux Conquest" class="main-truck">
+                </div>
+            </div>
+        </section>
+
+        <section id="specs" class="specs-section">
+            <h2 class="section-title">TECHNICAL SPECIFICATIONS</h2>
+            <div class="specs-modern-grid">
+                <div class="spec-card">
+                    <div class="spec-header">
+                        <span class="spec-icon">⚙️</span>
+                        <h3>POWERTRAIN</h3>
+                    </div>
+                    <div class="spec-list">
+                        <div class="list-item"><span>Engine</span><strong>2.8L Diesel 4-Cyl</strong></div>
+                        <div class="list-item"><span>Power</span><strong>204 PS / 420 Nm</strong></div>
+                        <div class="list-item"><span>Transmission</span><strong>6-Speed MT (iMT)</strong></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-header">
+                        <span class="spec-icon">🛡️</span>
+                        <h3>SAFETY & TECH</h3>
+                    </div>
+                    <div class="spec-list">
+                        <div class="list-item"><span>Airbags</span><strong>7 SRS Airbags</strong></div>
+                        <div class="list-item"><span>Assistance</span><strong>Toyota Safety Sense</strong></div>
+                        <div class="list-item"><span>Camera</span><strong>Panoramic View</strong></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-header">
+                        <span class="spec-icon">🏁</span>
+                        <h3>EXTERIOR</h3>
+                    </div>
+                    <div class="spec-list">
+                        <div class="list-item"><span>Wheels</span><strong>18" Gloss Black</strong></div>
+                        <div class="list-item"><span>Lighting</span><strong>LED Line Guide</strong></div>
+                        <div class="list-item"><span>Details</span><strong>Conquest Graphics</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <h2 class="section-title centered">ELITE FEEDBACK</h2>
+            <div class="feedback-layout">
+                <div class="feedback-item">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The Conquest is a beast. Tupaz Toyota Summit provided a seamless, premium buying experience from inquiry to release."</p>
+                    <div class="reviewer">
+                        <div class="rev-img">MV</div>
+                        <cite>Nong Buboy <small>Business Owner</small></cite>
+                    </div>
+                </div>
+                <div class="feedback-item">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Highly professional team. They handled my BDO online payment effortlessly. The best dealer in the region, hands down."</p>
+                    <div class="reviewer">
+                        <div class="rev-img">ES</div>
+                        <cite>Boss Atan <small>Executive Director</small></cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <h2 class="section-title centered">FREQUENTLY ASKED</h2>
+            <div class="faq-container">
+                <details class="faq-modern-card" open>
+                    <summary>Is online banking secure for reservations? <span class="faq-plus"></span></summary>
+                    <div class="faq-body">
+                        <p>Absolutely. We use encrypted gateways for BDO and BPI to ensure your ₱2,308,000 transaction is handled with bank-grade security.</p>
+                    </div>
+                </details>
+                <details class="faq-modern-card">
+                    <summary>What is the standard warranty period? <span class="faq-plus"></span></summary>
+                    <div class="faq-body">
+                        <p>Every Hilux Conquest includes a 3-Year or 100,000km Toyota Manufacturer Warranty, whichever comes first.</p>
+                    </div>
+                </details>
+                <details class="faq-modern-card">
+                    <summary>Can I apply for an auto-loan online? <span class="faq-plus"></span></summary>
+                    <div class="faq-body">
+                        <p>Yes. Simply use our Live Chat feature to connect with a specialist who will guide you through the digital application process.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>TUPAZ TOYOTA SUMMIT &copy; 2026 | tupazedward@gmail.com | 09461811197</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": { "number": { "value": 40 }, "color": { "value": "#ffffff" }, "opacity": { "value": 0.1 }, "move": { "speed": 1 } }
+        });
+
+        function openPayment() { document.getElementById('payment-overlay').classList.add('active'); }
+        function closePayment() { document.getElementById('payment-overlay').classList.remove('active'); }
+        
+        function processPayment(bank) {
+            closePayment();
+            triggerStatus('Redirecting', `Connecting to ${bank} Secure Portal...`);
+        }
+
+        function triggerStatus(title, msg) {
+            document.getElementById('status-title').innerText = title;
+            document.getElementById('status-msg').innerText = msg;
+            document.getElementById('status-overlay').classList.add('active');
+        }
+
+        function closeStatus() { document.getElementById('status-overlay').classList.remove('active'); }
+    </script>
+</body>
+</html>
